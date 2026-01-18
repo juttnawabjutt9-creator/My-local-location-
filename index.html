@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Tracker</title>
+</head>
+<body style="text-align: center; padding: 50px;">
+    <h1>Location Tracker</h1>
+    <button onclick="getLocation()" style="padding: 15px; background: green; color: white; border: none; border-radius: 5px;">Check Location</button>
+    <p id="display"></p>
+
+    <script>
+        function getLocation() {
+            var out = document.getElementById("display");
+            if (navigator.geolocation) {
+                out.innerHTML = "Wait... Permission allow karein.";
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    var lat = position.coords.latitude;
+                    var lon = position.coords.longitude;
+                    out.innerHTML = "Lat: " + lat + "<br>Lon: " + lon + 
+                    "<br><a href='https://www.google.com/maps?q=" + lat + "," + lon + "' target='_blank'>View on Map</a>";
+                }, function() { out.innerHTML = "Aapne permission block kar di!"; });
+            } else { out.innerHTML = "Browser support nahi karta."; }
+        }
+    </script>
+</body>
+  </html>
+  
